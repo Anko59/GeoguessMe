@@ -1,3 +1,3 @@
 # syntax=docker/dockerfile:1
 # Signed publication envelope only; upstream owns binaries and OS packages.
-FROM lscr.io/linuxserver/socket-proxy:3.4.6@sha256:0357c479cc98e863917d1cd8b10e83d35a50ca46a0788f5a192bf792c3b7100d
+FROM lscr.io/linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2

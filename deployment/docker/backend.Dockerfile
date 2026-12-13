@@ -2,7 +2,7 @@
 # Production backend image. Build context is the repository root so both the
 # backend and frontend images share one root .dockerignore.
 # Go 1.27.3-alpine (immutable index digest).
-FROM golang:1.27.3-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} go build -
 # and require pcre2 >= 10.49-r0 (CVE-2026-103111) as a floor, like expat and
 # openssl, so a later Alpine patch release does not break the build. The
 # non-root UID 65532 matches the previous distroless nonroot user.
-FROM alpine:3.24@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 LABEL org.opencontainers.image.base.name="alpine:3.24" \
     org.opencontainers.image.base.digest="sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b"
